@@ -1,1 +1,14 @@
-{"name":"scp-blacksite-online","version":"3.0.0","private":true,"scripts":{"start":"node server.js"},"dependencies":{"three":"0.160.0"},"engines":{"node":">=20"}}
+{
+  "name": "blacksite-arena-online",
+  "version": "6.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,18 +1,42 @@
-SCP: BLACKSITE ONLINE — фан-игра, версия 3.0
+SCP ARENA — CARTOON EDITION 6.0
+==========================
+3D FPS, Three.js 0.160.0, Node.js 20+, HTTP multiplayer.
 
-Render: существующий Web Service, Branch main, Build Command npm install, Start Command npm start. Root Directory пустой. Заменить index.html, server.js, package.json, README.txt в корне репозитория. Дождаться успешного Deploy. На обоих телефонах открыть тот же HTTPS-адрес. Первый создаёт комнату, второй вводит шестизначный код. До 8 игроков в комнате. Комнаты временные, при рестарте сервера состояние сбрасывается. Для запуска локально нужен Node.js 20+ и npm install, затем npm start, http://localhost:3000. Three.js устанавливается на сервере; CDN только запасной вариант.
+DEPLOY ON RENDER
+1. Unpack ZIP. Upload ALL EIGHT files to the root of the same GitHub repository:
+   index.html, server.js, package.json, README.txt, game.js, style.css, assets.webp, ui.webp.
+   Do not upload the ZIP itself. Commit changes to main.
+2. Render Web Service: Node; Build Command: npm install; Start Command: npm start.
+   Root Directory: empty, Auto-Deploy enabled or Manual Deploy -> Deploy latest commit.
+3. Open the existing Render URL in a browser on both phones. One player selects a map,
+   team, and bot count, creates a room. Share the six-character code. The other player
+   selects a team and joins with that code. Both use the room creator's map/bot count.
+4. Use the fullscreen button (availability depends on the browser).
 
-Управление: WASD/стрелки, мышь (клик по миру для захвата), ЛКМ/пробел атака, E действие, B/I инвентарь/крафт, H аптечка, V переключение камеры, Shift бег, 1–6 оружие. На телефоне: левый джойстик, свайп для поворота, кнопки справа. Выйти из лабиринта через шлюз EXIT (z=23); добывать ресурсы рядом с ними кнопкой действия, строить только на поверхности. Стены, двери, костёр и турели появляются перед игроком. Эвакуация в z>100, |x|<8, кнопка действия. Все действия сервера — по общей комнате. SCP-999 дружелюбен. Возрождение через 4 секунды. Упрощённая игровая адаптация поведения SCP; не симуляция канона.
+FEATURES
+Four maps: Zone 19, Dock, Desert, Neon. Up to 10 human players and 6 neutral bots.
+Bots attack both factions and one another. Blue and Red teams, no friendly fire.
+Six weapons: rifle, SMG, shotgun, sniper, pistol, LMG. Reload, sprint, aim zoom, ESP
+available to all, minimap, scoreboard, respawn, 8-minute rounds.
+Events: damage boost, regeneration, sprint boost, ammo refill. Team score includes
+eliminations of opponents and neutral bots. Rooms live in server memory.
+New generated cartoon artwork cropped into material textures, map cards, weapon icons and a character banner. Real UI is CSS/HTML. Rounded procedural models, toy-colored blasters, bright lighting, sky clouds and soft character contact shadows.
+Map card imagery is concept art; 3D geometry is procedural, not a reconstruction of it.
 
-Атрибуция SCP: SCP Foundation Wiki https://scp-wiki.wikidot.com/ — CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ . Игра, её оригинальные художественные материалы и адаптация SCP распространяются на условиях CC BY-SA 3.0. Three.js — сторонняя библиотека под лицензией MIT; см. node_modules/three/LICENSE. Использованы изменённые игровые интерпретации SCP-173 (Moto42), SCP-096 (Dr Dan), SCP-049 (Gabriel Jade; переработанный текст — Djkaktus), SCP-106 (Dr Gears), SCP-939, SCP-999 (ProfSnider), SCP-966 (Enma Ai), SCP-457 (yellowdrakex); источники и актуальные сведения об авторах:
-https://scp-wiki.wikidot.com/scp-173
-https://scp-wiki.wikidot.com/scp-096
-https://scp-wiki.wikidot.com/scp-049
-https://scp-wiki.wikidot.com/scp-106
-https://scp-wiki.wikidot.com/scp-939
-https://scp-wiki.wikidot.com/scp-999
-https://scp-wiki.wikidot.com/scp-966
-https://scp-wiki.wikidot.com/scp-457
-Руководство: https://scp-wiki.wikidot.com/licensing-guide . Модель SCP-173 самостоятельная упрощённая геометрия, без оригинальной фотографии/скульптуры. Иконки и текстуры — фрагменты сгенерированного атласа. Остальные 3D-модели процедурно созданы из геометрии Three.js.
+CONTROLS
+PC: WASD / arrows, mouse look, LMB fire, RMB aim toggle, Shift sprint, R reload,
+B weapon, E ESP, Tab scoreboard, 1–6 weapon selection.
+Mobile: left joystick, drag on scene for view, fire button (hold), run toggle,
+reload, aim toggle. Use landscape and fullscreen where supported.
 
-Ограничения: нет постоянной базы данных, голосового чата и PvP; игра кооперативная PvE. Сервер проверяет ресурсы, перемещение, задержку атак, направление и препятствия. Не полноценная античит-система. Геометрия и анимации упрощённые, не импортированные профессиональные модели. Клиентский 3D-рендер не проверен в среде без сети, серверные API проверяются отдельно.
+TESTING / LIMITATIONS
+Node syntax checks and two-client HTTP regression tests for this edition.
+WebGL rendering and actual mobile frame rate are not verified in this environment.
+Free Render instances may sleep. Restart/deploy resets room state. Internet is
+required. Code is a casual prototype, not hardened against all abuse. No guarantee
+of lag-free performance. Graphics quality can be reduced in settings.
+
+SCP references: SCP Foundation community, https://scp-wiki.wikidot.com/ ;
+SCP-derived references subject to CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/ .
+No SCP article text or external character artwork is bundled. Generated artwork and
+procedural models are used for this game. No Codex used.
